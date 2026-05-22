@@ -233,6 +233,7 @@ abstract class Extension implements ExtensionInterface
      *
      * @param string $fileName
      * @param string $extensionName
+     * @throws Exception
      * @return array
      */
     public static function loadJsonConfigFile(string $fileName, string $extensionName)
@@ -240,7 +241,11 @@ abstract class Extension implements ExtensionInterface
         $configDir = Path::EXTENSIONS_PATH . $extensionName . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR;
         $data = File::readJsonFile($configDir . $fileName);
         
-        return (\is_array($data) == true) ? $data : [];
+        if (\is_array($data) == false) {
+            throw new Exception("Not valid json file", 1);
+        }
+
+        return $data;
     }
 
     /**
