@@ -3,7 +3,7 @@
  * Arikaim
  *
  * @link        http://www.arikaim.com
- * @copyright   Copyright (c)  Konstantin Atanasov <info@arikaim.com>
+ * @copyright   Copyright (c)  Intersoft <info@arikaim.com>
  * @license     http://www.arikaim.com/license
  * 
 */
@@ -242,7 +242,7 @@ abstract class Extension implements ExtensionInterface
         $data = File::readJsonFile($configDir . $fileName);
         
         if (\is_array($data) == false) {
-            throw new Exception("Not valid json file", 1);
+            throw new Exception("Not valid json file " . $fileName, 1);
         }
 
         return $data;

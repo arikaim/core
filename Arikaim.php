@@ -3,7 +3,7 @@
  * Arikaim
  *
  * @link        http://www.arikaim.com
- * @copyright   Copyright (c)  Konstantin Atanasov <info@arikaim.com>
+ * @copyright   Copyright (c)  Intersoft <info@arikaim.com>
  * @license     http://www.arikaim.com/license
  * 
  */
@@ -117,12 +117,14 @@ class Arikaim
         \define('DOMAIN',Self::$scheme . '://' . HOST);  
         \define('SUB_DOMAIN',\explode('.',HOST)[0]);
         
-        if ($console == false) {
-            \define('BASE_PATH',$config['environment']['basePath'] ?? Self::resolveBasePath($_SERVER));      
-        } else {
-            \define('BASE_PATH','');
+        if (\defined('BASE_PATH') == false) {
+            if ($console == false) {
+                \define('BASE_PATH',$config['environment']['basePath'] ?? Self::resolveBasePath($_SERVER));      
+            } else {
+                \define('BASE_PATH','');
+            }
         }
-        
+
         \define('APP_PATH',ROOT_PATH . BASE_PATH . DIRECTORY_SEPARATOR . 'arikaim');       
         \define('APP_URL',DOMAIN . BASE_PATH . '/arikaim');
         \define('CORE_NAMESPACE','Arikaim\\Core');     

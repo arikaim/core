@@ -3,7 +3,7 @@
  * Arikaim
  *
  * @link        http://www.arikaim.com
- * @copyright   Copyright (c)  Konstantin Atanasov <info@arikaim.com>
+ * @copyright   Copyright (c)  Intersoft <info@arikaim.com>
  * @license     http://www.arikaim.com/license
  * 
 */
@@ -82,6 +82,10 @@ class Users extends Model implements UserProviderInterface
      * @var string
      */
     protected $connection = 'system';
+
+    protected $appends = [
+        'user_name_or_email'
+    ];
 
     /**
      * User details relation
